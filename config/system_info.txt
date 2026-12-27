@@ -1,0 +1,6 @@
+Description:	Ubuntu 22.04.5 LTS
+kernel: 6.18.58.1-microsoft-standard-WSL2
+ROS_DISTRO: humble
+Model name:                              13th Gen Intel(R) Core(TM) i5-13500H
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       500Mi       5.7Gi       4.0Mi       1.5Gi       7.0Gi

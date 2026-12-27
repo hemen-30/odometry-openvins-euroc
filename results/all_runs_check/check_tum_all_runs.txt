@@ -1,0 +1,14 @@
+/home/hem/results/run1/ov_msckf_poseimu.tum: 2005 poses, span 98.9 s, backward steps: 1
+/home/hem/results/run2/ov_msckf_poseimu.tum: 2005 poses, span 98.2 s, backward steps: 32
+/home/hem/results/v101/ov_msckf_poseimu.tum: 2800 poses, span 139.9 s, backward steps: 1
+/home/hem/results/v101_b/ov_msckf_poseimu.tum: 2780 poses, span 138.8 s, backward steps: 3
+/home/hem/results/v101_c/ov_msckf_poseimu.tum: 2800 poses, span 135.6 s, backward steps: 1
+/home/hem/results/v101_d/ov_msckf_poseimu.tum: 2761 poses, span 137.9 s, backward steps: 1
+/home/hem/results/v101_e/ov_msckf_poseimu.tum: 2800 poses, span 137.6 s, backward steps: 9
+/home/hem/results/v101_f/ov_msckf_poseimu.tum: 2757 poses, span 137.6 s, backward steps: 1
+/home/hem/results/v101_mono/ov_msckf_poseimu.tum: 2800 poses, span 140.0 s, backward steps: 0
+/home/hem/results/v101_rviz2/ov_msckf_poseimu.tum: 2800 poses, span 134.7 s, backward steps: 1
+/home/hem/results/v102_a/ov_msckf_poseimu.tum: 1610 poses, span 80.5 s, backward steps: 1
+/home/hem/results/v102_final/ov_msckf_poseimu.tum: 1610 poses, span 2.1 s, backward steps: 1
+/home/hem/results/v102_mono/ov_msckf_poseimu.tum: 1610 poses, span 70.9 s, backward steps: 1
+/home/hem/results/v103_mono/ov_msckf_poseimu.tum: 1986 poses, span 92.8 s, backward steps: 1

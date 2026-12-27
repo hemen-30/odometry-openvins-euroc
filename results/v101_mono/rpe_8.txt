@@ -1,0 +1,36 @@
+--------------------------------------------------------------------------------
+Loaded 28712 stamps and poses from: data.tum
+Loaded 2800 stamps and poses from: ov_msckf_poseimu.tum
+--------------------------------------------------------------------------------
+Synchronizing trajectories (nearest_time method)...
+Timestamps are sorted, using binary search for matching.
+Found 2781 of max. 2800 possible matching timestamps between...
+	data.tum
+and:	ov_msckf_poseimu.tum
+..with max. time diff.: 0.01 (s) and time offset: 0.0 (s).
+--------------------------------------------------------------------------------
+Aligning using Umeyama's method...
+Rotation of alignment:
+[[ 0.96478769 -0.26242677 -0.01780184]
+ [ 0.26299667  0.9635294   0.04943521]
+ [ 0.00417948 -0.05237631  0.99861867]]
+Translation of alignment:
+[1.00532477 2.06633016 0.97173061]
+Scale correction: 1.0
+--------------------------------------------------------------------------------
+Found 8 pairs with delta 8.0 (m) among 2781 poses using consecutive pairs.
+Compared 8 relative pose pairs, delta = 8.0 (m) with consecutive pairs.
+Calculating RPE for translation part pose relation...
+--------------------------------------------------------------------------------
+RPE w.r.t. translation part (m)
+for delta = 8.0 (m) using consecutive pairs
+(with SE(3) Umeyama alignment)
+
+       max	2.018480
+      mean	0.754883
+    median	0.426171
+       min	0.336258
+      rmse	0.942964
+       sse	7.113449
+       std	0.565095
+

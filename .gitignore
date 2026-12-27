@@ -1,0 +1,6 @@
+*.bag
+*.db3
+*.mp4
+*.zip
+__pycache__/
+datasets/
