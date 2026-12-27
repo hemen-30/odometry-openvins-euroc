@@ -2,9 +2,8 @@
 
 - Papers: [8] OpenVINS (Geneva et al., ICRA 2020) and [10] VINS-Mono (Qin et al., T-RO 2018)
 - Replicated: OpenVINS (ROS 2 code, rpng/open_vins)
-- Student: [fill in: name and ID]
-- Part 5 partner: [fill in: name and ID]
-- Deadline: Monday 2026-12-28 (extended from Saturday 2026-12-26)
+- Student: Hemen Solomon  UGR/1728/16
+- Part 5 partner: Nanat Abeshu  UGR/6300/16
 - All clock times below are WSL local time (UTC+3), taken from file times (ls) or computed from the ROS clock printed in the run logs.
 
 ## 1. Summary
@@ -14,6 +13,8 @@
 - Mono mode (launch arguments max_cameras:=1 use_stereo:=false) gave one clean, evaluable result on V1_01_easy: APE RMSE 0.947 m (paper, mono SLAM: 0.058 m, ten-run mean).
 - 12 of the 13 recorded estimate files contain a backward jump in time, so their evo numbers are not used as results. Cause unknown (Problem 5).
 - The two papers share no sequence with reported numbers, so the sequence comes from the replicated paper (V1_01_easy, which is in OpenVINS Table II).
+- Error over time on the valid run: RMSE 0.472 m (first 100 s), 0.372 m (100 to 115 s), 2.043 m (115 to 140 s); maximum 2.453 m at 124.8 s. The final 25 s hold most of the squared error, but even the earlier part is about eight times the paper's 0.058 m.
+- Deliverables: screen recording (RViz run), repository https://github.com/hemen-30/odometry-openvins-euroc, report PDF.
 
 ## 2. Timeline
 
@@ -37,13 +38,14 @@
 | 2026-12-26 15:16 | first run of the evaluation script on v101_mono |
 | 2026-12-26 15:46, 15:49, 15:52 | Runs v101_b, v101_c, v101_d (playback start, from the ROS clock) |
 | 2026-12-26 16:06, 16:10 | Runs v101_e, v101_f (isolated ROS domain; playback start, from the ROS clock) |
+| 2026-12-27 08:04 / 08:05 | screen recording (Robotics_assignment_demo.mp4) and screenshot (Robotics.png) copied into ~/results/rviz (these are file copy times; the recording itself was made before that) |
 
 ## 3. Experimental setup
 
 ### Hardware
 - CPU: Intel Core i5-13500H, 16 threads
 - RAM: 16 GB laptop total; 7.6 GiB visible inside WSL2 (2.0 GiB swap)
-- GPU: [fill in: name from Task Manager]; not used (OpenVINS needs no GPU)
+- GPU: intel(R) Iris(R) Xe Graphics; not used (OpenVINS needs no GPU)
 - Disk: 1007 GB WSL disk, 950 GB free at the start
 
 ### Software
@@ -51,7 +53,7 @@
 - ROS 2: Humble
 - Code: github.com/rpng/open_vins, commit 69488123ed9362dd44b6f28e7f4680abbff1442b, latest commit date 30 Nov 2025 (Sun Nov 30 00:23:17 2025 -0800)
 - Already installed: git 2.34.1, colcon, rviz2, cv_bridge, image_transport, rosbag2_storage_default_plugins, unzip 6.0, libboost-all-dev 1.74.0.3, libeigen3-dev 3.4.0
-- Installed by me: libceres-dev (apt), python3-venv, evo (~/evo_venv; version: [fill in: ~/evo_venv/bin/pip show evo]), rosbags 0.11.11 (~/rosbags_venv)
+- Installed by me: libceres-dev (apt), python3-venv, evo (~/evo_venv; version: Version: 1.38.0 ), rosbags 0.11.11 (~/rosbags_venv)
 - Build: ~/ov_ws, colcon, Release, MAKEFLAGS=-j2, sequential executor; 5 packages finished in 18 min 43 s (ov_msckf 8 min 27 s); ov_core, ov_eval, ov_init and ov_msckf printed warnings on stderr, no failures
 - RViz opens and works (it prints "Stereo is NOT SUPPORTED", harmless)
 
@@ -87,12 +89,19 @@
 ## 5. Results
 
 ### 5.1 Valid result: V1_01_easy, mono (run v101_mono, 2026-12-24 09:18)
-- Recorded file: 2800 poses, 139.952 s, estimated path 64.645 m vs ground truth 58.592 m, 0 backward steps.
+- Recorded file: 2800 poshttps://youtu.be/NLX_TVWwkRQ?si=LDVcNrySFDE4OgZ1es, 139.952 s, estimated path 64.645 m vs ground truth 58.592 m, 0 backward steps.
 - APE translation (2781 pairs): RMSE 0.947 m, mean 0.700, median 0.474, std 0.638, min 0.106, max 2.453.
 - RPE translation: 2 m segments (31 pairs) RMSE 0.411, mean 0.325, max 1.076; 4 m (16 pairs) RMSE 0.586, mean 0.469, max 1.568; 8 m (8 pairs) RMSE 0.943, mean 0.755, max 2.018.
 - Files: ~/results/v101_mono (ape.pdf, traj_xy.pdf, ape.txt, rpe_*.txt).
-- Visualisation in RViz (Part 3.2): [fill in: screen recording file name and date].
-- Mean time per OpenVINS update in this run: [fill in: grep -o "TIME\]: [0-9.]* seconds" ~/runs/v101_mono_log.txt | awk '{s+=$2;n++} END{print n, s/n}'] s. In the stereo logs the update time was about 4 to 27 ms, with 0.5 to 7.5 ms of lag.
+- Visualisation in RViz (Part 3.2): Robotics_assignment_demo.
+- In the stereo logs the update time was about 4 to 27 ms, with 0.5 to 7.5 ms of lag.
+
+### 5.1b Verification and deliverables for Part 3
+- Independent cross-check: my own numpy implementation (nearest timestamp within 0.01 s, SE(3) Umeyama alignment) reproduced evo exactly: 2781 matched pairs, RMSE 0.947, mean 0.700, median 0.474, max 2.453 m; path length 64.645 m (estimate) and 58.592 m (ground truth).
+- Error over time (same alignment, fitted once to the whole trajectory): t < 100 s RMSE 0.472 m; 100 to 115 s 0.372 m; 115 to 140 s 2.043 m; maximum 2.453 m at 124.8 s of 140 s.
+- Plots inspected: ape.pdf (APE over time and trajectory coloured by error) and traj_xy.pdf (x-y view, x/y/z over time, roll/pitch/yaw, speed).
+- RViz screen recording (Part 3.2): Robotics_assignment_demo.mp4, 440 MB, uploaded to YouTube: [https://youtu.be/NLX_TVWwkRQ?si=LDVcNrySFDE4OgZ1]. Screenshot Robotics.png is in the repository as figures/rviz_screenshot.png.
+- Repository: https://github.com/hemen-30/odometry-openvins-euroc (README, config, scripts, results, these notes as docs/lab_notes.md).
 
 ### 5.2 Paper values for comparison (OpenVINS Table II, ten-run mean ATE, degrees / metres)
 
@@ -106,9 +115,13 @@
 - Table III (RPE, averaged over all sequences), mono OpenVINS SLAM: 0.661 / 0.074 at 8 m up to 1.289 / 0.122 at 48 m.
 - The authors ran each algorithm ten times and report the mean.
 
-### 5.3 Comparison with the paper (Part 3.4), facts only
-- Paper, mono SLAM, V1_01: 0.058 m. Mine: 0.947 m, about 16 times larger, from one run.
-- Differences that could contribute (none tested): one run against a ten-run mean; evo's SE(3) Umeyama alignment against the authors' own evaluation tool; the original instead of the recalculated V1_01 ground truth; ROS 2 playback on WSL2 on a different CPU; and the unexplained stereo divergence and timestamp jumps, which show my setup differs from the authors' in a way I could not identify.
+### 5.3 Comparison with the paper (Part 3.4)
+- Paper (Table II, mono SLAM, V1_01, ten-run mean): 0.058 m. Mine: 0.947 m, about 16 times larger, from one valid run.
+- Error over time: RMSE 0.472 m for t < 100 s, 0.372 m for 100 to 115 s, 2.043 m for 115 to 140 s; median 0.474 m; maximum 2.453 m at 124.8 s. Even the first 115 s are about eight times the paper's value, so late drift explains why my RMSE is large but not the whole gap. The alignment was fitted once to the whole trajectory, which influences the per-segment numbers (untested).
+- Plots: x, y and z follow the ground truth for about the first 115 s; at the end x is off by about 0.9 m, y by about 2 m, and z is about 0.3 m against 0.95 m. Yaw is offset by roughly 10 to 30 degrees throughout (the original ground-truth orientation is known to be wrong). The roll curve jumping between +180 and -180 degrees is angle wraparound, not an error.
+- Estimated path length 64.645 m against 58.592 m ground truth (about 10% longer). The OpenVINS docs show an example evaluation on V1_01_easy with 2813 poses and a path length of 57.36 m; the configuration and version of that example are unknown.
+- RPE: 8 m segments RMSE 0.943 m (only 8 segments) against 0.074 m in Table III (mono SLAM, averaged over all sequences), so not a like-for-like comparison.
+- Possible reasons, none tested: (1) one run against a ten-run mean (my valid run was the only one of six V1_01 mono attempts that passed the timestamp check); (2) evaluation method: the OpenVINS docs examples use posyaw alignment, evo used full SE(3), which is more flexible, so alignment alone is unlikely to explain a larger error; (3) ground-truth orientation problem (affects rotation, translation unlikely); (4) code version (paper 2020, code 2025-11-30); (5) ROS version and environment (the paper names only a Xeon E3-1505M v6 for its runtime test); (6) recording problems (12 of 13 files with timestamp jumps).
 
 ### 5.4 All recorded runs
 
@@ -127,6 +140,7 @@
 | 11 / v101_d | V1_01, mono | 2761 | not recorded | 1 | file invalid, not evaluated |
 | 12 / v101_e | V1_01, mono, isolated ROS domain | 2800 | not recorded | 9 | file invalid, not evaluated |
 | 13 / v101_f | V1_01, mono, isolated ROS domain | 2757 | not recorded | 1 | file invalid, not evaluated |
+| 14 / v101_rviz | V1_01, mono, with RViz, for the screen recording | not recorded | not recorded | not checked | recorded for the visualisation only, not evaluated |
 
 - Index-based statistics (number of poses, path length) are not affected by the timestamp problem; evo's matching against the ground truth is, so APE and RPE values from files with backward steps are not used as results.
 - Commands for each run: the three-terminal procedure of section 3 (runs 1 and 2 stereo with /cam1/image_raw as well; run 2 with `-r 0.5`).
@@ -174,6 +188,7 @@
 ### Problem 7: RViz empty after the ROS domain test
 - Symptom: RViz showed nothing during a run.
 - Cause: run_one.sh ran OpenVINS in ROS_DOMAIN_ID=87 while RViz used the default domain. Fix: removed the two settings from run_one.sh.
+
 
 ## 7. Reproducing the valid run
 
