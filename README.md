@@ -4,7 +4,7 @@ Course: Introduction to Robotics and Intelligent Systems, BSc Software Engineeri
 Student: Hemen Solomon  UGR/1728/16
 Papers: [8] OpenVINS (Geneva et al., ICRA 2020) and [10] VINS-Mono (Qin et al., T-RO 2018). Replicated: OpenVINS.
 Screen recording: [https://youtu.be/NLX_TVWwkRQ]
-Report: [FILL IN: link or file name of the PDF, if included]
+
 
 ## Result in short
 
